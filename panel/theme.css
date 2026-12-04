@@ -34,6 +34,13 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
+
+/* hidden 属性必须真的能隐藏。
+ * 浏览器给 [hidden] 的 display:none 来自 UA 样式表，优先级低于任何作者样式，
+ * 所以 .modal-mask { display:grid } 会把 hidden 整个盖掉 —— 弹窗一进页面就显示，
+ * 点「取消」/「✕」改 hidden 也不会有任何视觉变化（2026-12-02 修的正是这个）。
+ * 加 !important 让 hidden 回到「无论如何都生效」，后续写 display 的组件不用再互相提防。 */
+[hidden] { display: none !important; }
 body {
   font-family: var(--font);
   color: var(--foam);

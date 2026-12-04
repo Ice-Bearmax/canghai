@@ -118,9 +118,9 @@
 </div>
 
 <!-- 条目编辑弹窗 -->
-<div class="modal-mask" id="modal" hidden>
+<div class="modal-mask" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-title">
   <div class="modal">
-    <div class="card-head"><h3 id="m-title">新增条目</h3><button class="x" id="m-close">✕</button></div>
+    <div class="card-head"><h3 id="m-title">新增条目</h3><button class="x" id="m-close" type="button" aria-label="关闭">✕</button></div>
     <div class="form">
       <label>标题 <span class="req">*</span><input id="m-t" placeholder="梗名/角色名/作品名"></label>
       <label>别名（逗号分隔）<input id="m-a" placeholder="yyds,永远的神"></label>
@@ -132,8 +132,8 @@
       </div>
       <label>标签（逗号分隔）<input id="m-tags" placeholder="影视,电影"></label>
       <div class="modal-acts">
-        <button class="btn" id="m-save">保存</button>
-        <button class="btn ghost" id="m-cancel">取消</button>
+        <button class="btn" id="m-save" type="button">保存</button>
+        <button class="btn ghost" id="m-cancel" type="button">取消</button>
       </div>
       <p class="hint">保存写入自学习库（data/user），同名会更新而不是重复收录。</p>
     </div>

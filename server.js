@@ -134,7 +134,12 @@ function serveStatic(res, url) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     return res.end('not found');
   }
-  res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
+  // no-store：面板是本机小工具，性能无所谓，但「改了 CSS/JS 刷新还是老样子」
+  // 会让人以为改动没生效（2026-12-02 查弹窗关闭失效时就差点绕进这个坑）。
+  res.writeHead(200, {
+    'Content-Type': MIME[path.extname(file)] || 'application/octet-stream',
+    'Cache-Control': 'no-store'
+  });
   fs.createReadStream(file).pipe(res);
 }
 

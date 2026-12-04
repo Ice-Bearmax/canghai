@@ -146,6 +146,8 @@ $('#e-source').onchange = () => loadEntries(1);
 $('#e-size').onchange = () => loadEntries(1);
 
 /* ── 弹窗 ── */
+const modalEl = $('#modal');
+let modalReturnFocus = null; // 关窗后把焦点还回触发按钮，键盘操作不会丢位置
 function openModal(entry) {
   $('#m-title').textContent = entry ? '编辑条目' : '新增条目';
   $('#m-t').value = entry?.title || '';
@@ -155,12 +157,25 @@ function openModal(entry) {
   $('#m-e').value = entry?.era || '';
   $('#m-tone').value = entry?.tone || '';
   $('#m-tags').value = (entry?.tags || []).join(',');
-  $('#modal').hidden = false;
+  modalReturnFocus = document.activeElement;
+  modalEl.hidden = false;
   $('#m-t').focus();
 }
-const closeModal = () => { $('#modal').hidden = true; };
+function closeModal() {
+  modalEl.hidden = true;
+  if (modalReturnFocus && typeof modalReturnFocus.focus === 'function') modalReturnFocus.focus();
+  modalReturnFocus = null;
+}
 $('#m-close').onclick = closeModal;
 $('#m-cancel').onclick = closeModal;
+// 键盘：Esc 关窗（「取消」和 ✕ 都点不动时，至少还有一条退路）
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !modalEl.hidden) { e.preventDefault(); closeModal(); }
+});
+// 点遮罩空白处关窗。用 mousedown 且判断按下点就是遮罩本身，
+// 避免从输入框拖选文本、松手落在遮罩上被误判成「点外面」。
+modalEl.addEventListener('mousedown', (e) => { if (e.target === modalEl) closeModal(); });
+
 $('#e-new').onclick = () => openModal(null);
 $('#m-save').onclick = async () => {
   const body = {
