@@ -24,6 +24,14 @@
       "enabled": true,
       "target": "anime-season.json",
       "config": { "years": 2, "includeUpcoming": true }
+    },
+    {
+      "id": "poe2db",
+      "adapter": "poe2-db",
+      "enabled": true,
+      "target": "poe2-gems.json",
+      "_说明": "流放之路2 技能宝石，爬 poe2db.tw 简中官方 wiki。PoE2 专属、真实数据。注意：poe2-data(LocalIdentity) 那个 dump 混入大量 PoE1 内容，不可用于 PoE2，故弃用。",
+      "config": { "page": "/cn/Skill_Gems", "limit": 0 }
     }
   ]
 }
