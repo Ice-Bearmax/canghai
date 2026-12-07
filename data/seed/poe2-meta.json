@@ -1,0 +1,17 @@
+{
+  "_source": "poe2-meta",
+  "_manual": true,
+  "_note": "PoE2 1.0 开服前（2026-12-11 上线）的开荒梯队预判，综合 Fubgun 0.5.5 梯队榜 + P4wnyhof 1.0 复盘 + 1.0 升华重做公告。⚠️时效性：这是「开服前预判」，不是实锤 meta——1.0 patch notes 落地 + 开服一周后，梯队会洗牌，需按真实天梯复核更新。",
+  "entries": [
+    {
+      "title": "PoE2 1.0 开荒BD预判",
+      "aliases": ["开荒BD", "1.0开荒", "Ice Shot Deadeye", "冰射神射手", "Grim Pillars Oracle", "幽柱先知", "Falling Thunder", "落雷武术家", "Spirit Walker", "灵行者", "决斗者", "Duelist", "炼狱师", "Infernalist", "Fubgun", "P4wnyhof"],
+      "meaning": "1.0 于 12 月 11 日开服，此为开服前的梯队预判：S 级开荒有冰射神射手、幽柱先知、落雷武术家、旋风佣兵；新手首推冰射或德鲁伊。开服一周后需按真实天梯复核更新。",
+      "usage": "例：1.0 开荒玩什么强？新手先抄冰射神射手，稳。",
+      "tone": "攻略",
+      "era": "流放之路2",
+      "freshness": "正热",
+      "tags": ["游戏", "流放之路2", "1.0", "开荒BD"]
+    }
+  ]
+}
